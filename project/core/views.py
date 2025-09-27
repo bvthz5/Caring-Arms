@@ -104,6 +104,13 @@ def admin_dashboard(request):
         return redirect("admin_login")
     return render(request, "admin_dashboard.html")
 
+# Admin Logout
+def admin_logout(request):
+    if 'is_admin' in request.session:
+        del request.session['is_admin']
+    messages.info(request, "You have been logged out.")
+    return redirect("admin_login")
+
 # Add Organisation
 def add_organisation(request):
     if not request.session.get("is_admin"):

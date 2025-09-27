@@ -16,6 +16,7 @@ urlpatterns = [
     # Admin
     path("admin-login/", views.admin_login, name="admin_login"),
     path("admin-dashboard/", views.admin_dashboard, name="admin_dashboard"),
+    path("admin-logout/", views.admin_logout, name="admin_logout"),
     path("add-organisation/", views.add_organisation, name="add_organisation"),
     path("organisation-list/", views.organisation_list, name="organisation_list"),
     path("add-community/", views.add_community, name="add_community"),
