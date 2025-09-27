@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Community</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f6f7; display: flex; justify-content: center; align-items: center; height: 100vh; }
+        .form-container { background: #fff; padding: 30px; border-radius: 10px; width: 400px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        h2 { text-align: center; margin-bottom: 20px; }
+        label { display: block; margin-top: 10px; text-align: left; }
+        input, select, textarea { width: 100%; padding: 8px; margin-top: 5px; border-radius: 5px; border: 1px solid #ccc; }
+        button { margin-top: 20px; width: 100%; padding: 10px; background: #2980b9; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        button:hover { background: #1f6391; }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>Add Community</h2>
+        <form method="post">
+            {% csrf_token %}
+            <label>Community Name</label>
+            <input type="text" name="commu_name" required>
+
+            <label>Address</label>
+            <textarea name="address" required></textarea>
+
+            <label>State</label>
+            <input type="text" name="state" value="Kerala" required>
+
+            <label>District</label>
+            <select name="district" required>
+                <option value="" disabled selected>Select a District</option>
+                <option value="Thiruvananthapuram">Thiruvananthapuram</option>
+                <option value="Kollam">Kollam</option>
+                <option value="Alappuzha">Alappuzha</option>
+                <option value="Pathanamthitta">Pathanamthitta</option>
+                <option value="Kottayam">Kottayam</option>
+                <option value="Idukki">Idukki</option>
+                <option value="Ernakulam">Ernakulam</option>
+                <option value="Thrissur">Thrissur</option>
+                <option value="Palakkad">Palakkad</option>
+                <option value="Malappuram">Malappuram</option>
+                <option value="Kozhikode">Kozhikode</option>
+                <option value="Wayanad">Wayanad</option>
+                <option value="Kannur">Kannur</option>
+                <option value="Kasaragod">Kasaragod</option>
+            </select>
+
+            <label>Pincode</label>
+            <input type="text" name="pincode" required>
+
+            <label>Phone Number</label>
+            <input type="text" name="phone_number" required>
+            
+            <label>Email</label>
+            <input type="email" name="email" required>
+            
+            <label>Password</label>
+            <input type="password" name="password" required>
+
+            <label>Community Type</label>
+            <select name="under" required>
+                <option value="Panchayat">Panchayat</option>
+                <option value="Municipality">Municipality</option>
+            </select>
+            
+            <label>Panchayat/Municipality Name</label>
+            <input type="text" name="panch_or_munci" required>
+
+            <label>Account Number</label>
+            <input type="text" name="account_number" required>
+
+            <label>Bank Name</label>
+            <input type="text" name="bank_name" required>
+
+            <label>Branch</label>
+            <input type="text" name="branch" required>
+
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+</body>
+</html>

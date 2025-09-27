@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Request Details</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #ecf0f1; text-align: center; }
+        .header { background: #2c3e50; color: white; padding: 20px; }
+        .content { margin: 20px; }
+        .details-container { background: #fff; padding: 30px; margin: 20px auto; border-radius: 8px; width: 600px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .details-list { text-align: left; margin-top: 20px; }
+        .details-list p { margin: 10px 0; font-size: 18px; }
+        .back-button { display: inline-block; margin-top: 20px; padding: 10px 15px; background: #3498db; color: white; border-radius: 5px; text-decoration: none; }
+        .back-button:hover { background: #2980b9; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Request Details</h1>
+    </div>
+    <div class="content">
+        <div class="details-container">
+            <h2>Request from {% if details.org_name %}{{ details.org_name }}{% else %}{{ details.commu_name }}{% endif %}</h2>
+            <div class="details-list">
+                <p><strong>Request Type:</strong> {{ req.req_type }}</p>
+                <p><strong>Amount/Items:</strong> {{ req.how_much }}</p>
+                <p><strong>Purpose:</strong> {{ req.purpose }}</p>
+                <p><strong>Status:</strong> {{ req.status }}</p>
+                <hr>
+                <h3>Contact Information</h3>
+                {% if details %}
+                    {% if details.org_name %}
+                        <p><strong>Name:</strong> {{ details.org_name }}</p>
+                    {% else %}
+                        <p><strong>Name:</strong> {{ details.commu_name }}</p>
+                    {% endif %}
+                    <p><strong>Email:</strong> {{ details.email }}</p>
+                    <p><strong>Phone Number:</strong> {{ details.phone_number }}</p>
+                    <p><strong>Address:</strong> {{ details.address }}</p>
+                {% else %}
+                    <p>Contact details not found.</p>
+                {% endif %}
+            </div>
+        </div>
+        <a href="{% url 'com_dashboard' %}" class="back-button">Back to Dashboard</a>
+    </div>
+</body>
+</html>

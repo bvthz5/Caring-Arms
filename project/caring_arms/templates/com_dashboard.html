@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Community Dashboard | Caring Arms</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #9b59b6;
+            --primary-dark: #8e44ad;
+            --secondary: #2c3e50;
+            --accent: #e74c3c;
+            --accent-dark: #c0392b;
+            --success: #2ecc71;
+            --success-dark: #27ae60;
+            --light: #ecf0f1;
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(0,0,0,0.1);
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+            padding: 25px 0;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.05)"/></svg>');
+            background-size: cover;
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .header h1 {
+            font-weight: 600;
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+        
+        .header p {
+            opacity: 0.9;
+            font-weight: 300;
+        }
+        
+        .dashboard-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        
+        .dashboard-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .dashboard-title h2 {
+            font-size: 32px;
+            color: var(--secondary);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .dashboard-title p {
+            color: #666;
+            font-size: 16px;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+        }
+        
+        .card:nth-child(1)::before {
+            background: var(--primary);
+        }
+        
+        .card:nth-child(2)::before {
+            background: var(--success);
+        }
+        
+        .card:nth-child(3)::before {
+            background: var(--accent);
+        }
+        
+        .card-icon {
+            font-size: 40px;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        .card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+        
+        .card p {
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: center;
+            margin-top: 15px;
+            font-size: 14px;
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .button {
+            display: inline-block;
+            padding: 12px 25px;
+            background: var(--primary);
+            color: var(--white);
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(155, 89, 182, 0.3);
+        }
+        
+        .button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(155, 89, 182, 0.4);
+        }
+        
+        .button-success {
+            background: var(--success);
+            box-shadow: 0 4px 15px rgba(46, 204, 113, 0.3);
+        }
+        
+        .button-success:hover {
+            background: var(--success-dark);
+            box-shadow: 0 6px 20px rgba(46, 204, 113, 0.4);
+        }
+        
+        .button-danger {
+            background: var(--accent);
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+        }
+        
+        .button-danger:hover {
+            background: var(--accent-dark);
+            box-shadow: 0 6px 20px rgba(231, 76, 60, 0.4);
+        }
+        
+        .logout-container {
+            text-align: center;
+            margin-top: 40px;
+        }
+        
+        /* Pop-up styles */
+        .popup-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+        
+        .popup-content {
+            background: var(--white);
+            padding: 40px;
+            border-radius: var(--radius);
+            width: 90%;
+            max-width: 1000px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            position: relative;
+            animation: popupFadeIn 0.4s ease-out;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        @keyframes popupFadeIn {
+            from { opacity: 0; transform: translateY(-30px) scale(0.9); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        
+        .popup-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 28px;
+            cursor: pointer;
+            color: #aaa;
+            transition: var(--transition);
+            background: none;
+            border: none;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+        
+        .popup-close:hover {
+            color: var(--accent);
+            background: #f5f5f5;
+        }
+        
+        .popup-form h3 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: var(--secondary);
+            font-size: 24px;
+            font-weight: 600;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #555;
+        }
+        
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: var(--transition);
+        }
+        
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(155, 89, 182, 0.2);
+        }
+        
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .form-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        .form-actions .button {
+            flex: 1;
+        }
+        
+        .table-container {
+            background: var(--white);
+            padding: 25px;
+            border-radius: var(--radius);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            margin-top: 20px;
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+            color: var(--secondary);
+        }
+        
+        tr:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #777;
+        }
+        
+        .empty-state i {
+            font-size: 50px;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .status-solved {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .help-button {
+            padding: 8px 15px;
+            background: var(--success);
+            color: white;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 14px;
+            transition: var(--transition);
+        }
+        
+        .help-button:hover {
+            background: var(--success-dark);
+            transform: translateY(-2px);
+        }
+        
+        .request-card {
+            background: #f9f9f9;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .request-card h4 {
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+        
+        .request-card p {
+            margin-bottom: 10px;
+            color: #666;
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            .cards-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+            }
+            
+            .popup-content {
+                width: 95%;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <div>
+                <h1>Welcome, {{ user_name }}</h1>
+                <p>Community Dashboard - Make a Difference</p>
+            </div>
+            <div>
+                <a href="{% url 'org_commu_logout' %}" class="button button-danger">Logout</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="dashboard-container">
+        <div class="dashboard-title">
+            <h2>Community Support Hub</h2>
+            <p>Welcome to your community dashboard. Here you can view donation requests and help organizations in need.</p>
+        </div>
+        
+        <div class="cards-container">
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-hands-helping"></i></div>
+                <h3>Pending Requests</h3>
+                <p>View donation requests that need immediate help. Your support can make a real difference.</p>
+                <div class="stats">
+                    <span>{{ pending_requests|length }} requests need help</span>
+                </div>
+                <button class="button" onclick="document.getElementById('pending-requests-popup').style.display='flex'">View Requests</button>
+            </div>
+
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-check-circle"></i></div>
+                <h3>Solved Requests</h3>
+                <p>View donation requests that have been fulfilled. Celebrate the positive impact of our community.</p>
+                <div class="stats">
+                    <span>{{ solved_requests|length }} requests completed</span>
+                </div>
+                <button class="button button-success" onclick="document.getElementById('solved-requests-popup').style.display='flex'">View Solved</button>
+            </div>
+
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-user-cog"></i></div>
+                <h3>Account Settings</h3>
+                <p>Manage your account settings and keep your information secure.</p>
+                <button class="button" onclick="document.getElementById('change-password-popup').style.display='flex'">Change Password</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pending Requests Popup -->
+    <div id="pending-requests-popup" class="popup-overlay">
+        <div class="popup-content">
+            <button class="popup-close" onclick="document.getElementById('pending-requests-popup').style.display='none'">&times;</button>
+            <h3>Pending Requests - Help Needed</h3>
+            
+            <div class="table-container">
+                {% if pending_requests %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Request Type</th>
+                            <th>Amount/Items</th>
+                            <th>Purpose</th>
+                            <th>Organization</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for req in pending_requests %}
+                        <tr>
+                            <td><strong>{{ req.req_type }}</strong></td>
+                            <td>{{ req.how_much }}</td>
+                            <td>{{ req.purpose }}</td>
+                            <td>{{ req.organization.name }}</td>
+                            <td><a href="{% url 'help_request' req.id %}" class="help-button">Contact & Help</a></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                <div class="empty-state">
+                    <i class="fas fa-check-circle"></i>
+                    <h3>No Pending Requests</h3>
+                    <p>All current requests have been fulfilled. Check back later for new opportunities to help.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <!-- Solved Requests Popup -->
+    <div id="solved-requests-popup" class="popup-overlay">
+        <div class="popup-content">
+            <button class="popup-close" onclick="document.getElementById('solved-requests-popup').style.display='none'">&times;</button>
+            <h3>Solved Requests - Community Impact</h3>
+            
+            <div class="table-container">
+                {% if solved_requests %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Request Type</th>
+                            <th>Amount/Items</th>
+                            <th>Purpose</th>
+                            <th>Organization</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for req in solved_requests %}
+                        <tr>
+                            <td><strong>{{ req.req_type }}</strong></td>
+                            <td>{{ req.how_much }}</td>
+                            <td>{{ req.purpose }}</td>
+                            <td>{{ req.organization.name }}</td>
+                            <td><span class="status-badge status-solved">Solved</span></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                <div class="empty-state">
+                    <i class="fas fa-inbox"></i>
+                    <h3>No Solved Requests Yet</h3>
+                    <p>Once you help fulfill requests, they will appear here.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <!-- Change Password Popup -->
+    <div id="change-password-popup" class="popup-overlay">
+        <div class="popup-content" style="max-width: 500px;">
+            <button class="popup-close" onclick="document.getElementById('change-password-popup').style.display='none'">&times;</button>
+            <h3>Change Password</h3>
+            
+            <form method="post" action="{% url 'change_password' %}" class="password-form">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="current_password">Current Password</label>
+                    <input type="password" id="current_password" name="current_password" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="new_password">New Password</label>
+                    <input type="password" id="new_password" name="new_password" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="re_new_password">Re-confirm New Password</label>
+                    <input type="password" id="re_new_password" name="re_new_password" required>
+                </div>
+                
+                <button type="submit" class="button" style="width: 100%;">Change Password</button>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+        // Close popup when clicking outside the content
+        window.onclick = function(event) {
+            const popups = document.querySelectorAll('.popup-overlay');
+            popups.forEach(popup => {
+                if (event.target === popup) {
+                    popup.style.display = 'none';
+                }
+            });
+        }
+        
+        // Add some interactive elements
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add animation to cards on page load
+            const cards = document.querySelectorAll('.card');
+            cards.forEach((card, index) => {
+                card.style.animation = `fadeInUp 0.5s ease-out ${index * 0.1}s both`;
+            });
+            
+            // Add CSS for the animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes fadeInUp {
+                    from { opacity: 0; transform: translateY(20px); }
+                    to { opacity: 1; transform: translateY(0); }
+                }
+            `;
+            document.head.appendChild(style);
+        });
+    </script>
+</body>
+</html>

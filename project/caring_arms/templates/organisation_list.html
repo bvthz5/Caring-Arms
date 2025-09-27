@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Registered Organisations</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #ecf0f1; text-align: center; }
+        .header { background: #2c3e50; color: white; padding: 20px; }
+        .content { margin: 20px; }
+        .filter-section { margin-bottom: 20px; display: flex; justify-content: center; align-items: center; gap: 10px; }
+        .table-container { background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { padding: 12px; border: 1px solid #ddd; text-align: left; }
+        th { background-color: #f2f2f2; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+        a.back-button { display: inline-block; margin-top: 20px; padding: 10px 15px; background: #3498db; color: white; border-radius: 5px; text-decoration: none; }
+        a.back-button:hover { background: #2980b9; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Registered Organisations</h1>
+    </div>
+    <div class="content">
+        <a href="{% url 'admin_dashboard' %}" class="back-button">Back to Dashboard</a>
+        
+        <div class="filter-section">
+            <form method="get" action="{% url 'organisation_list' %}">
+                <label for="district-filter">Filter by District:</label>
+                <select name="district" id="district-filter" onchange="this.form.submit()">
+                    <option value="all">All Districts</option>
+                    {% for district in districts %}
+                        <option value="{{ district }}" {% if district == district_filter %}selected{% endif %}>{{ district }}</option>
+                    {% endfor %}
+                </select>
+            </form>
+            <form method="get" action="{% url 'organisation_list' %}">
+                <input type="text" name="q" placeholder="Search by name..." value="{{ search_query|default:'' }}">
+                <button type="submit">Search</button>
+            </form>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Type</th>
+                        <th>District</th>
+                        <th>Phone Number</th>
+                        <th>Email</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for org in organisations %}
+                    <tr>
+                        <td>{{ org.org_name }}</td>
+                        <td>{{ org.organisation_type }}</td>
+                        <td>{{ org.district }}</td>
+                        <td>{{ org.phone_number }}</td>
+                        <td>{{ org.email }}</td>
+                        <td>{{ org.status }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6">No organisations found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

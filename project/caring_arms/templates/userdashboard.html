@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard | Caring Arms</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #6c63ff;
+            --primary-dark: #574bdb;
+            --success-color: #27ae60;
+            --success-dark: #1e8449;
+            --text-color: #333;
+            --text-light: #555;
+            --bg-color: #fff;
+            --shadow: 0 2px 8px rgba(0,0,0,0.1);
+            --shadow-hover: 0 6px 20px rgba(0,0,0,0.15);
+            --gradient: linear-gradient(135deg, #a8edea, #fed6e3);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--gradient);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .header {
+            width: 100%;
+            background: var(--bg-color);
+            padding: 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 28px;
+        }
+
+        .dashboard-container {
+            margin: 40px 20px 20px;
+            background: var(--bg-color);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            animation: fadeIn 0.8s ease-in-out;
+            width: 90%;
+            max-width: 500px;
+        }
+        
+        .dashboard-container h2 {
+            font-size: 26px;
+            margin-bottom: 15px;
+        }
+
+        .dashboard-container p {
+            font-size: 16px;
+            color: var(--text-light);
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            background: var(--primary-color);
+            color: #fff;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .card-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 20px;
+            width: 90%;
+            max-width: 1200px;
+        }
+
+        .card {
+            background: var(--bg-color);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            width: 100%;
+            max-width: 350px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .card h3 {
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .card p {
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        .view-btn {
+            background: var(--success-color);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s ease;
+            display: inline-block;
+        }
+
+        .view-btn:hover {
+            background: var(--success-dark);
+        }
+
+        .popup-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .popup-content {
+            background: var(--bg-color);
+            padding: 30px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-hover);
+            position: relative;
+        }
+
+        .popup-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 28px;
+            cursor: pointer;
+            color: #888;
+            background: none;
+            border: none;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .popup-close:hover {
+            color: #333;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        .direct-link {
+            display: block;
+            margin-top: 15px;
+            text-decoration: underline;
+            color: var(--primary-color);
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: border 0.3s ease;
+        }
+
+        input[type="password"]:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(108, 99, 255, 0.2);
+        }
+
+        .button {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            width: 100%;
+        }
+
+        .button:hover {
+            background: var(--primary-dark);
+        }
+
+        .message {
+            padding: 10px 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-container {
+                margin: 20px 10px;
+                padding: 20px;
+            }
+            
+            .card-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .card {
+                width: 100%;
+            }
+            
+            .popup-content {
+                padding: 20px;
+            }
+            
+            table {
+                font-size: 14px;
+            }
+            
+            th, td {
+                padding: 8px 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 24px;
+            }
+            
+            .dashboard-container h2 {
+                font-size: 22px;
+            }
+            
+            table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Caring Arms Dashboard</h1>
+    </div>
+
+    <div class="dashboard-container">
+        <h2>Hi {{ user.full_name }} 👋</h2>
+        <p>Welcome to your personalized dashboard. Here you can manage your profile, track your donations, and explore new initiatives.</p>
+        <a href="{% url 'logout_view' %}" class="btn">Logout</a>
+    </div>
+
+    <div class="card-container">
+        <div class="card">
+            <h3>Fund Requests</h3>
+            <p>View all fund requests from organizations.</p>
+            <button class="view-btn" onclick="showFundRequests()">View</button>
+        </div>
+
+        <div class="card">
+            <h3>Other Donations</h3>
+            <p>View requests for physical items like food and clothes.</p>
+            <button class="view-btn" onclick="showOtherDonations()">View</button>
+        </div>
+
+        <div class="card">
+            <h3>Account Management</h3>
+            <p>Change your password and manage your account.</p>
+            <button class="view-btn" onclick="showChangePassword()">Change Password</button>
+        </div>
+    </div>
+
+    <!-- Fund Requests Popup -->
+    <div id="fund-requests-popup" class="popup-overlay">
+        <div class="popup-content">
+            <button class="popup-close" onclick="closePopup('fund-requests-popup')">&times;</button>
+            <h2>Fund Requests</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Amount Required</th>
+                        <th>Purpose</th>
+                        <th>Posted By</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for req in fund_requests %}
+                    <tr>
+                        <td>{{ req.how_much }}</td>
+                        <td>{{ req.purpose }}</td>
+                        <td>{{ req.email }}</td>
+                        <td><a href="{% url 'help_request_user' req.id %}" class="view-btn">Help</a></td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4">No fund requests found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <!-- Other Donations Popup -->
+    <div id="other-donations-popup" class="popup-overlay">
+        <div class="popup-content">
+            <button class="popup-close" onclick="closePopup('other-donations-popup')">&times;</button>
+            <h2>Other Donations</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Items Required</th>
+                        <th>Purpose</th>
+                        <th>Posted By</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for req in other_donations %}
+                    <tr>
+                        <td>{{ req.how_much }}</td>
+                        <td>{{ req.purpose }}</td>
+                        <td>{{ req.email }}</td>
+                        <td><a href="{% url 'help_request_user' req.id %}" class="view-btn">Help</a></td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4">No other donation requests found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <!-- Change Password Popup -->
+    <div id="change-password-popup" class="popup-overlay">
+        <div class="popup-content">
+            <button class="popup-close" onclick="closePopup('change-password-popup')">&times;</button>
+            <h3>Change Password</h3>
+            <div id="password-message" class="message"></div>
+            <form method="post" action="{% url 'change_password_user' %}" class="password-form" id="password-form">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="current_password">Current Password</label>
+                    <input type="password" id="current_password" name="current_password" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="new_password">New Password</label>
+                    <input type="password" id="new_password" name="new_password" required minlength="8">
+                    <small style="color: #666; font-size: 12px;">Password must be at least 8 characters long</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="re_new_password">Re-confirm New Password</label>
+                    <input type="password" id="re_new_password" name="re_new_password" required>
+                </div>
+                
+                <button type="submit" class="button">Change Password</button>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+        // Popup functions
+        function showFundRequests() {
+            document.getElementById('fund-requests-popup').style.display = 'flex';
+        }
+        
+        function showOtherDonations() {
+            document.getElementById('other-donations-popup').style.display = 'flex';
+        }
+        
+        function showChangePassword() {
+            document.getElementById('change-password-popup').style.display = 'flex';
+        }
+        
+        function closePopup(popupId) {
+            document.getElementById(popupId).style.display = 'none';
+        }
+        
+        // Close popup when clicking outside the content
+        window.onclick = function(event) {
+            if (event.target.classList.contains('popup-overlay')) {
+                event.target.style.display = 'none';
+            }
+        }
+        
+        // Password form validation
+        document.getElementById('password-form').addEventListener('submit', function(e) {
+            const newPassword = document.getElementById('new_password').value;
+            const confirmPassword = document.getElementById('re_new_password').value;
+            const messageDiv = document.getElementById('password-message');
+            
+            // Clear previous messages
+            messageDiv.style.display = 'none';
+            messageDiv.className = 'message';
+            
+            // Check if passwords match
+            if (newPassword !== confirmPassword) {
+                e.preventDefault();
+                messageDiv.textContent = 'Passwords do not match!';
+                messageDiv.classList.add('error');
+                messageDiv.style.display = 'block';
+                return;
+            }
+            
+            // Check password length
+            if (newPassword.length < 8) {
+                e.preventDefault();
+                messageDiv.textContent = 'Password must be at least 8 characters long!';
+                messageDiv.classList.add('error');
+                messageDiv.style.display = 'block';
+                return;
+            }
+            
+            // If validation passes, show success message (in a real app, this would be after server response)
+            // messageDiv.textContent = 'Password changed successfully!';
+            // messageDiv.classList.add('success');
+            // messageDiv.style.display = 'block';
+        });
+        
+        // Simulate form submission success (for demo purposes)
+        // In a real application, this would be handled by the server response
+        document.getElementById('password-form').addEventListener('submit', function() {
+            // This would typically be handled by the server response
+            // For demo purposes, we'll simulate a success message after a delay
+            setTimeout(function() {
+                const messageDiv = document.getElementById('password-message');
+                messageDiv.textContent = 'Password changed successfully!';
+                messageDiv.classList.add('success');
+                messageDiv.style.display = 'block';
+                
+                // Clear form
+                document.getElementById('password-form').reset();
+                
+                // Close popup after 2 seconds
+                setTimeout(function() {
+                    closePopup('change-password-popup');
+                }, 2000);
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
